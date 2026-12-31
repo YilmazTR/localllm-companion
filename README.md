@@ -40,11 +40,13 @@ The live test freezes Ollama's worker process for a few seconds to prove that st
 
 Installers land in `src-tauri/target/release/bundle/`. They are not code-signed, so macOS and Windows will warn before opening them. Each system must build its own installer.
 
+`.github/workflows/installers.yml` builds the Windows and macOS installers on GitHub, then installs and opens each one as a check. Start it from the Actions tab, or push a tag such as `v0.1.0`. Downloads are at the bottom of the run page.
+
 ## Update feed
 
     make feed       # writes feed.json, feed.xml and index.html to public-feed/
 
-`.github/workflows/weekly-feed.yml` runs this every Monday and publishes it with GitHub Pages. Turn on Pages with "GitHub Actions" as the source, then put `https://<you>.github.io/<repo>/feed.json` in Settings. Without an address, the app uses the feed snapshot it shipped with.
+`.github/workflows/weekly-feed.yml` runs this every Monday and publishes it with GitHub Pages. Pages needs a public repository or a paid GitHub plan. Turn on Pages with "GitHub Actions" as the source, then put `https://<you>.github.io/<repo>/feed.json` in Settings. Without an address, the app uses the feed snapshot it shipped with.
 
 ## Project structure
 
@@ -62,15 +64,15 @@ Installers land in `src-tauri/target/release/bundle/`. They are not code-signed,
 
 | | Linux x64 | macOS | Windows |
 | --- | --- | --- | --- |
-| App window and packaged build | Tested (Ubuntu 26.04) | Untested | Untested |
-| CPU, RAM, disk detection | Tested | Untested | Untested |
+| App window and packaged build | Tested (Ubuntu 26.04) | Installs and opens (macOS 15 virtual machines, Apple Silicon and Intel) | Installs and opens (Windows virtual machine) |
+| CPU, RAM, disk detection | Tested | Shown on the dashboard, not checked against another tool | Shown on the dashboard, not checked against another tool |
 | GPU detection and live use | Sample output only | Sample output only | Sample output only |
 | Ollama install through the app | Tested | Untested | Untested |
 | Other install recipes | Untested | Untested | Untested |
 
 "Sample output only" means the code reads recorded or made-up tool output correctly in tests, but has never met a real GPU.
 
-Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (headless). Jan, KoboldCpp, vLLM, GPT4All and ComfyUI use generic adapters that have not been tried with the real programs. `.github/workflows/ci.yml` runs the unit tests on Linux, macOS and Windows. It does not open the app window or use a GPU there, so the table above still applies.
+Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (headless). Jan, KoboldCpp, vLLM, GPT4All and ComfyUI use generic adapters that have not been tried with the real programs. `.github/workflows/ci.yml` runs the unit tests on Linux, macOS and Windows. It does not open the app window or use a GPU.
 
 ## What is estimated
 
