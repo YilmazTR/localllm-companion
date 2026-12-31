@@ -1,5 +1,5 @@
 name: Installers
-# Started by hand or by a version tag: macOS minutes count tenfold on private repositories.
+# Started by hand or by a version tag, because private repositories pay for runner time and macOS costs the most.
 on:
   workflow_dispatch:
   push: { tags: ["v*"] }
