@@ -1,12 +1,13 @@
-import { LayoutDashboard, Settings as Cog } from "lucide-react";
+import { Boxes, LayoutDashboard, Settings as Cog } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button, cx, Notice } from "./components/ui";
 import { useGet } from "./lib/hooks";
 import type { Settings } from "./lib/types";
 import { Dashboard } from "./pages/Dashboard";
+import { ModelsPage } from "./pages/ModelsPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
-const NAV = [{ id: "dashboard", label: "Dashboard", icon: LayoutDashboard }, { id: "settings", label: "Settings", icon: Cog }] as const;
+const NAV = [{ id: "dashboard", label: "Dashboard", icon: LayoutDashboard }, { id: "models", label: "Models", icon: Boxes }, { id: "settings", label: "Settings", icon: Cog }] as const;
 type Page = (typeof NAV)[number]["id"];
 const fromHash = (): Page => NAV.find((n) => `#${n.id}` === location.hash)?.id ?? "dashboard";
 
@@ -33,6 +34,7 @@ export default function App() {
         {error && <div className="mb-5"><Notice tone="bad" action={<Button onClick={reload}>Reconnect</Button>}>{error}</Notice></div>}
         {data?.warning && <div className="mb-5"><Notice>{data.warning}</Notice></div>}
         {!error && page === "dashboard" && <Dashboard />}
+        {!error && page === "models" && <ModelsPage settings={data?.settings ?? null} onSaved={saved} />}
         {page === "settings" && <SettingsPage settings={data?.settings ?? null} onSaved={saved} />}
       </main>
     </div>

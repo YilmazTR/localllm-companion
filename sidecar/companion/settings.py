@@ -37,6 +37,7 @@ class Endpoint(BaseModel):
     host: str = "127.0.0.1"
     port: int = Field(ge=1, le=65535)
     model_dir: str | None = Field(default=None, max_length=1000)
+    api_key: str | None = Field(default=None, max_length=500, pattern=r"^[\x21-\x7e]*$")
 
     _host = field_validator("host")(check_host)
 
@@ -77,5 +78,6 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(s.model_dump(), indent=2), encoding="utf-8")
+        tmp.chmod(0o600)  # may hold API keys for local servers
         tmp.replace(self.path)
         self.value, self.warning = s, None

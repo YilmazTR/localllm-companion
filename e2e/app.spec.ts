@@ -46,3 +46,18 @@ test("settings save and validate", async ({ page }) => {
   await audit(page);
   await shot(page, "settings");
 });
+
+test("models page", async ({ page }) => {
+  await page.goto("/#models");
+  await expect(page.getByRole("heading", { name: "Runtimes", exact: true })).toBeVisible();
+  await page.waitForTimeout(800);
+  await audit(page);
+  await shot(page, "models");
+  await page.getByText("Manual", { exact: true }).click();
+  await page.getByRole("button", { name: "Add endpoint" }).click();
+  await page.getByRole("button", { name: "Test connection" }).click();
+  await audit(page);
+  await shot(page, "models-manual");
+  await page.getByText("Automatic", { exact: true }).click();
+  await expect(page.getByText("Looks at running programs")).toBeVisible();
+});

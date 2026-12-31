@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import secrets
+from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -12,6 +13,8 @@ from pydantic import BaseModel, Field
 from . import __version__, hardware, scoring
 from .catalog import Catalog
 from .installer import Installer, InstallError
+from .manage import Manager
+from .manage import add_routes as add_manage_routes
 from .settings import Settings, Store, data_dir
 
 ORIGINS = ["tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:1420", "http://127.0.0.1:1420"]
@@ -37,6 +40,7 @@ class State:
         self.catalog = Catalog(data_dir() / "models-cache.json")
         self.installer = Installer()
         self._hw: dict | None = None
+        self.manager = Manager(self)
 
     def machine(self, profile: str | None = None, refresh: bool = False) -> dict:
         if profile and profile != "this-machine":
@@ -57,7 +61,12 @@ def create_app(token: str) -> FastAPI:
         if not secrets.compare_digest(given.encode(), token.encode()):
             raise HTTPException(401, "Missing or invalid token")
 
-    app = FastAPI(title="LocalLLM Companion sidecar", version=__version__, dependencies=[Depends(auth)], docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        yield
+        await st.manager.queue.stop()
+
+    app = FastAPI(lifespan=lifespan, title="LocalLLM Companion sidecar", version=__version__, dependencies=[Depends(auth)], docs_url=None, redoc_url=None, openapi_url=None)
     app.state.companion = st
 
     @app.middleware("http")
@@ -154,4 +163,5 @@ def create_app(token: str) -> FastAPI:
         except Exception as e:
             raise HTTPException(502, f"The catalog could not be updated, so the current one stays in use. {str(e).splitlines()[0] if str(e) else type(e).__name__}") from e
 
+    add_manage_routes(app, st)
     return app

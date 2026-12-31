@@ -25,8 +25,23 @@ export interface InstallPlan {
   runtime_id: string; name: string; download_url: string; cli: string[]; uninstall: string[]; direct_unavailable: string | null;
   direct: { plan_id: string; steps: { display: string; note: string | null }[]; verify: string; notes: string[] } | null;
 }
-export interface Endpoint { runtime_id: string; host: string; port: number; model_dir: string | null }
+export interface Endpoint { runtime_id: string; host: string; port: number; model_dir: string | null; api_key: string | null }
 export interface Settings {
   mode: "automatic" | "manual"; theme: "system" | "light" | "dark"; refresh_seconds: number; stall_seconds: number; prompt_stall_multiplier: number; idle_seconds: number;
   catalog_url: string; feed_url: string; endpoints: Endpoint[];
 }
+export interface Health { ok: boolean; kind: string; message: string; version: string | null }
+export interface FoundRuntime { key: string; runtime_id: string; name: string; host: string; port: number; status: "running" | "stopped"; health: Health; version: string | null; installed_path: string | null; source: "scan" | "manual" }
+export interface RuntimeScan { mode: "automatic" | "manual"; runtimes: FoundRuntime[]; folders: { path: string; runtime: string }[] }
+export interface ModelFit { fit: Fit; fit_label: string; context: number; memory: { weights_gb: number; kv_gb: number; overhead_gb: number; total_gb: number }; kv_known: boolean; estimated_tps: number | null }
+export interface InstalledModel {
+  id: string; name: string; size_bytes: number | null; parameters: string | null; quantization: string | null; format: string | null; family: string | null; context_length: number | null;
+  capabilities: string[]; modified_at: string | number | null; digest: string | null; loaded: boolean; can_update: boolean; fit: ModelFit | null; problem?: string | null; remote?: boolean;
+}
+export interface ModelDetail extends InstalledModel {
+  license: string | null; license_id?: string | null; template: string | null; parameters_text?: string | null; path?: string;
+  limits: { configured_context: number | null; configured_source: string; max_output: number | null; max_output_note: string; how_to_change: { label: string; text: string }[] };
+  context_table: { context: number; kv_gb: number; total_gb: number; fit: Fit; fit_label: string }[];
+}
+export interface UpdateCheck { state: "current" | "available" | "unknown"; reason: string }
+export interface QueueJob { id: string; key: string; model: string; kind: string; status: "queued" | "running" | "done" | "failed" | "cancelled"; detail: string; completed: number; total: number; speed: number | null; error: string | null }
