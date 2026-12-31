@@ -1,3 +1,4 @@
+from pathlib import Path
 import asyncio
 import struct
 
@@ -33,7 +34,7 @@ def test_folder_scan(tmp_path):
     (tmp_path / "broken.gguf").write_bytes(b"GGUF\x03\0\0\0" + b"\xff" * 40)
     (tmp_path / "mmproj-x.gguf").write_bytes(b"x")
     (tmp_path / "notes.txt").write_text("x")
-    got = {m["id"].rsplit("/", 1)[-1]: m for m in gguf.scan_folder(str(tmp_path))}
+    got = {Path(m["id"]).name: m for m in gguf.scan_folder(str(tmp_path))}
     assert set(got) == {"tiny-Q4_K_M.gguf", "big-Q8_0-00001-of-00002.gguf", "broken.gguf"}
     t = got["tiny-Q4_K_M.gguf"]
     assert (t["name"], t["quantization"], t["context_length"], t["architecture"]["layers"]) == ("Tiny", "Q4_K_M", 2048, 2)

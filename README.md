@@ -70,7 +70,7 @@ Installers land in `src-tauri/target/release/bundle/`. They are not code-signed,
 
 "Sample output only" means the code reads recorded or made-up tool output correctly in tests, but has never met a real GPU.
 
-Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (headless). Jan, KoboldCpp, vLLM, GPT4All and ComfyUI use generic adapters that have not been tried with the real programs. `.github/workflows/ci.yml` is ready to run the unit tests on all three systems, but has not been run yet.
+Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (headless). Jan, KoboldCpp, vLLM, GPT4All and ComfyUI use generic adapters that have not been tried with the real programs. `.github/workflows/ci.yml` runs the unit tests on Linux, macOS and Windows. It does not open the app window or use a GPU there, so the table above still applies.
 
 ## What is estimated
 

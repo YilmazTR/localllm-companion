@@ -9,16 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.11" }
       - run: pip install httpx
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       # The published feed is the memory between runs: it is compared with today's versions.
       - env: { SITE: "${{ steps.pages.outputs.base_url }}" }
         run: python -m feedgen --out public-feed --previous "$SITE/feed.json" --site-url "$SITE/"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: public-feed }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
