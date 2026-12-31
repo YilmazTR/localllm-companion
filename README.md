@@ -91,3 +91,7 @@ Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (h
 - LM Studio publishes no file digests or version number through its API, so updates cannot be compared.
 - The feed covers only models in the catalog. For any other Ollama model, "Check for updates" asks its registry directly.
 - Restarting a runtime is suggested, not done for you.
+
+## License
+
+[MIT](LICENSE). The runtimes and models the app installs or lists have their own licenses.
