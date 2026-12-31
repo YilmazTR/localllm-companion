@@ -8,6 +8,9 @@ from pathlib import Path
 from pydantic import BaseModel, Field, field_validator
 
 
+FEED_URL = "https://yilmaztr.github.io/localllm-companion/feed.json"
+
+
 def data_dir() -> Path:
     if env := os.environ.get("COMPANION_DATA_DIR"):
         return Path(env)
@@ -50,7 +53,7 @@ class Settings(BaseModel):
     prompt_stall_multiplier: float = Field(default=3, ge=1, le=20)
     idle_seconds: float = Field(default=8, ge=3, le=120)
     catalog_url: str = Field(default="", max_length=500)
-    feed_url: str = Field(default="", max_length=500)
+    feed_url: str = Field(default=FEED_URL, max_length=500)  # empty: use the bundled copy
     endpoints: list[Endpoint] = Field(default_factory=list, max_length=20)
 
     @field_validator("catalog_url", "feed_url")

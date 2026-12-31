@@ -90,3 +90,9 @@ async def test_feed_download_validates_and_falls_back(tmp_path):
         await s.refresh("https://f", httpx.MockTransport(lambda r: httpx.Response(404)))
     assert s.feed.generated_at == "2026-12-31T00:00:00Z"
     assert (await s.current("")) is s.bundled
+
+
+def test_default_feed_address_and_opt_out():
+    from companion.settings import FEED_URL, Settings
+    assert Settings().feed_url == FEED_URL and FEED_URL.startswith("https://")
+    assert Settings(feed_url="").feed_url == ""

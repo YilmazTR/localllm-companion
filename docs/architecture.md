@@ -61,4 +61,4 @@ A runtime whose port is open but which does not answer within 4 seconds is shown
 
 ## Network use
 
-Catalog and feed addresses you configure, model registries (registry.ollama.ai, hf.co) when you check for updates, and installer downloads you approve. Requests carry no machine data. As with any download, the server sees your IP address and which file you asked for.
+The update feed (by default on yilmaztr.github.io, read on launch and at most every 12 hours; clear the address in Settings to stop it), the catalog address you configure, model registries (registry.ollama.ai, hf.co) when you check for updates, and installer downloads you approve. Requests carry no machine data. As with any download, the server sees your IP address and which file you asked for.

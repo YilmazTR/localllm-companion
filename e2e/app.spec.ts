@@ -74,7 +74,7 @@ test("activity page", async ({ page }) => {
 test("updates page", async ({ page }) => {
   await page.goto("/#updates");
   await expect(page.getByRole("heading", { name: "What's new" })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText("This is the feed that came with the app")).toBeVisible();
+  await expect(page.getByText("Compared on this computer with the feed from")).toBeVisible();
   await page.getByRole("button", { name: "Check now" }).click();
   await audit(page);
   await shot(page, "updates");

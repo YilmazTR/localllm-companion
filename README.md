@@ -40,13 +40,15 @@ The live test freezes Ollama's worker process for a few seconds to prove that st
 
 Installers land in `src-tauri/target/release/bundle/`. They are not code-signed, so macOS and Windows will warn before opening them. Each system must build its own installer.
 
-`.github/workflows/installers.yml` builds the Windows and macOS installers on GitHub, then installs and opens each one as a check. Start it from the Actions tab, or push a tag such as `v0.1.0`. Downloads are at the bottom of the run page.
+`.github/workflows/installers.yml` builds the Windows and macOS installers on GitHub, then installs and opens each one as a check. Start it from the Actions tab, or push a tag such as `v0.1.1`. Downloads are at the bottom of the run page.
 
 ## Update feed
 
     make feed       # writes feed.json, feed.xml and index.html to public-feed/
 
-`.github/workflows/weekly-feed.yml` runs this every Monday and publishes it with GitHub Pages. Pages needs a public repository or a paid GitHub plan. Turn on Pages with "GitHub Actions" as the source, then put `https://<you>.github.io/<repo>/feed.json` in Settings. Without an address, the app uses the feed snapshot it shipped with.
+`.github/workflows/weekly-feed.yml` runs this every Monday and publishes [Weekly LLM Updates](https://yilmaztr.github.io/localllm-companion/) with GitHub Pages, also as [RSS](https://yilmaztr.github.io/localllm-companion/feed.xml) and [JSON](https://yilmaztr.github.io/localllm-companion/feed.json). The app reads that JSON file by default. Change the address in Settings, or clear it to use the snapshot that came with the app and make no request.
+
+To publish your own copy from a fork, turn on Pages with "GitHub Actions" as the source and change `FEED_URL` in `sidecar/companion/settings.py`. Pages needs a public repository or a paid GitHub plan.
 
 ## Project structure
 
