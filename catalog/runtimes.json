@@ -1,0 +1,150 @@
+{
+  "$schema": "./schema/runtimes.schema.json",
+  "schema_version": 1,
+  "catalog_version": "2026.12.31",
+  "runtimes": [
+    {
+      "id": "ollama", "name": "Ollama", "summary": "One-command installs and the simplest model library.",
+      "homepage": "https://ollama.com", "download_url": "https://ollama.com/download", "docs_url": "https://docs.ollama.com/api",
+      "default_port": 11434, "adapter": "ollama", "process_names": ["ollama", "ollama.exe", "ollama app.exe"], "binary": "ollama",
+      "release_feed": {"type": "github", "repo": "ollama/ollama"},
+      "platforms": {"windows": ["cuda", "rocm", "vulkan", "cpu"], "macos": ["metal", "cpu"], "linux": ["cuda", "rocm", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": true, "image": false, "video": false, "voice": false},
+      "ease": 5,
+      "install": {
+        "linux": {
+          "cli": ["curl -fsSL https://ollama.com/install.sh | sh"],
+          "requires": ["curl", "zstd"],
+          "steps": [
+            {"type": "download", "url": "https://ollama.com/install.sh", "filename": "install.sh", "verify": {"type": "github_release", "repo": "ollama/ollama", "asset": "install.sh"}},
+            {"type": "run", "argv": ["sh", "{download}"], "needs_root": true}
+          ],
+          "verify": ["ollama", "--version"],
+          "uninstall": ["sudo systemctl stop ollama", "sudo systemctl disable ollama", "sudo rm /etc/systemd/system/ollama.service", "sudo rm $(which ollama)", "sudo rm -r /usr/local/lib/ollama", "# Optional, deletes downloaded models:", "sudo rm -r /usr/share/ollama ~/.ollama"]
+        },
+        "macos": {
+          "cli": ["brew install ollama", "brew services start ollama"],
+          "steps": [{"type": "run", "argv": ["brew", "install", "ollama"]}, {"type": "run", "argv": ["brew", "services", "start", "ollama"]}],
+          "verify": ["ollama", "--version"],
+          "uninstall": ["brew services stop ollama", "brew uninstall ollama", "# Optional, deletes downloaded models:", "rm -rf ~/.ollama"]
+        },
+        "windows": {
+          "cli": ["winget install --id Ollama.Ollama -e"],
+          "steps": [{"type": "run", "argv": ["winget", "install", "--id", "Ollama.Ollama", "-e", "--accept-source-agreements", "--accept-package-agreements", "--disable-interactivity"]}],
+          "verify": ["ollama", "--version"],
+          "uninstall": ["winget uninstall --id Ollama.Ollama -e"]
+        }
+      }
+    },
+    {
+      "id": "lmstudio", "name": "LM Studio", "summary": "Polished desktop app with model search and a local server.",
+      "homepage": "https://lmstudio.ai", "download_url": "https://lmstudio.ai/download", "docs_url": "https://lmstudio.ai/docs/developer/rest",
+      "default_port": 1234, "adapter": "lmstudio", "process_names": ["lm studio", "lm studio.exe", "lm-studio", "llmster", "lms"], "binary": "lms",
+      "release_feed": {"type": "homebrew_cask", "name": "lm-studio"},
+      "platforms": {"windows": ["cuda", "vulkan", "rocm", "cpu"], "macos": ["metal"], "linux": ["cuda", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": true, "image": false, "video": false, "voice": false},
+      "ease": 5,
+      "install": {
+        "linux": {
+          "cli": ["curl -fsSL https://lmstudio.ai/install.sh | bash", "lms server start"],
+          "steps": [
+            {"type": "download", "url": "https://lmstudio.ai/install.sh", "filename": "install.sh"},
+            {"type": "run", "argv": ["bash", "{download}"]}
+          ],
+          "verify": ["lms", "--version"],
+          "uninstall": ["lms daemon down", "# Removes the app data and downloaded models:", "rm -rf ~/.lmstudio"]
+        },
+        "macos": {
+          "cli": ["brew install --cask lm-studio"],
+          "steps": [{"type": "run", "argv": ["brew", "install", "--cask", "lm-studio"]}],
+          "verify": ["brew", "list", "--cask", "lm-studio"],
+          "uninstall": ["brew uninstall --cask lm-studio", "# Optional, deletes downloaded models:", "rm -rf ~/.lmstudio"]
+        },
+        "windows": {
+          "cli": ["winget install --id ElementLabs.LMStudio -e"],
+          "steps": [{"type": "run", "argv": ["winget", "install", "--id", "ElementLabs.LMStudio", "-e", "--accept-source-agreements", "--accept-package-agreements", "--disable-interactivity"]}],
+          "verify": ["winget", "list", "--id", "ElementLabs.LMStudio", "-e"],
+          "uninstall": ["winget uninstall --id ElementLabs.LMStudio -e"]
+        }
+      }
+    },
+    {
+      "id": "llama.cpp", "name": "llama.cpp", "summary": "Fast, lightweight engine with the most control and the best live metrics.",
+      "homepage": "https://github.com/ggml-org/llama.cpp", "download_url": "https://github.com/ggml-org/llama.cpp/releases", "docs_url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+      "default_port": 8080, "adapter": "llamacpp", "process_names": ["llama-server", "llama-server.exe", "llama"], "binary": "llama-server",
+      "release_feed": {"type": "github", "repo": "ggml-org/llama.cpp"},
+      "platforms": {"windows": ["cuda", "vulkan", "rocm", "cpu"], "macos": ["metal", "cpu"], "linux": ["cuda", "rocm", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": true, "image": false, "video": false, "voice": true},
+      "ease": 3,
+      "install": {
+        "linux": {
+          "cli": ["brew install llama.cpp"],
+          "steps": [{"type": "run", "argv": ["brew", "install", "llama.cpp"]}],
+          "verify": ["llama-server", "--version"],
+          "uninstall": ["brew uninstall llama.cpp"]
+        },
+        "macos": {
+          "cli": ["brew install llama.cpp"],
+          "steps": [{"type": "run", "argv": ["brew", "install", "llama.cpp"]}],
+          "verify": ["llama-server", "--version"],
+          "uninstall": ["brew uninstall llama.cpp"]
+        },
+        "windows": {
+          "cli": ["winget install --id ggml.llamacpp -e"],
+          "steps": [{"type": "run", "argv": ["winget", "install", "--id", "ggml.llamacpp", "-e", "--accept-source-agreements", "--accept-package-agreements", "--disable-interactivity"]}],
+          "verify": ["llama-server", "--version"],
+          "uninstall": ["winget uninstall --id ggml.llamacpp -e"]
+        }
+      }
+    },
+    {
+      "id": "jan", "name": "Jan", "summary": "Open-source desktop chat app with a local server.",
+      "homepage": "https://jan.ai", "download_url": "https://github.com/janhq/jan/releases/latest", "docs_url": "https://jan.ai/docs",
+      "default_port": 1337, "adapter": "openai", "process_names": ["jan", "jan.exe"], "binary": null,
+      "release_feed": {"type": "github", "repo": "janhq/jan"},
+      "platforms": {"windows": ["cuda", "vulkan", "cpu"], "macos": ["metal"], "linux": ["cuda", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": false, "image": false, "video": false, "voice": false},
+      "ease": 4,
+      "install": {
+        "macos": {"cli": ["brew install --cask jan"], "steps": [{"type": "run", "argv": ["brew", "install", "--cask", "jan"]}], "verify": ["brew", "list", "--cask", "jan"], "uninstall": ["brew uninstall --cask jan"]},
+        "windows": {"cli": ["winget install --id Jan.Jan -e"], "steps": [{"type": "run", "argv": ["winget", "install", "--id", "Jan.Jan", "-e", "--accept-source-agreements", "--accept-package-agreements", "--disable-interactivity"]}], "verify": ["winget", "list", "--id", "Jan.Jan", "-e"], "uninstall": ["winget uninstall --id Jan.Jan -e"]}
+      }
+    },
+    {
+      "id": "koboldcpp", "name": "KoboldCpp", "summary": "Single-file app covering text, images and speech.",
+      "homepage": "https://github.com/LostRuins/koboldcpp", "download_url": "https://github.com/LostRuins/koboldcpp/releases/latest", "docs_url": "https://github.com/LostRuins/koboldcpp/wiki",
+      "default_port": 5001, "adapter": "openai", "process_names": ["koboldcpp", "koboldcpp.exe", "koboldcpp-linux-x64", "koboldcpp-mac-arm64"], "binary": null,
+      "release_feed": {"type": "github", "repo": "LostRuins/koboldcpp"},
+      "platforms": {"windows": ["cuda", "vulkan", "cpu"], "macos": ["metal"], "linux": ["cuda", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": true, "image": true, "video": false, "voice": true},
+      "ease": 3, "install": {}
+    },
+    {
+      "id": "vllm", "name": "vLLM", "summary": "High-throughput server for many simultaneous users.",
+      "homepage": "https://github.com/vllm-project/vllm", "download_url": "https://docs.vllm.ai/en/latest/getting_started/installation.html", "docs_url": "https://docs.vllm.ai",
+      "default_port": 8000, "adapter": "openai", "process_names": ["vllm"], "binary": "vllm",
+      "release_feed": {"type": "github", "repo": "vllm-project/vllm"},
+      "platforms": {"windows": [], "macos": [], "linux": ["cuda", "rocm"]},
+      "features": {"chat": true, "tools": true, "vision": true, "embeddings": true, "image": false, "video": false, "voice": false},
+      "ease": 1, "install": {}
+    },
+    {
+      "id": "comfyui", "name": "ComfyUI", "summary": "Node-based workspace for image and video generation.",
+      "homepage": "https://www.comfy.org", "download_url": "https://www.comfy.org/download", "docs_url": "https://docs.comfy.org",
+      "default_port": 8188, "adapter": "comfyui", "process_names": ["comfyui", "comfyui.exe"], "binary": null,
+      "release_feed": {"type": "github", "repo": "Comfy-Org/ComfyUI"},
+      "platforms": {"windows": ["cuda", "rocm", "cpu"], "macos": ["metal"], "linux": ["cuda", "rocm", "cpu"]},
+      "features": {"chat": false, "tools": false, "vision": false, "embeddings": false, "image": true, "video": true, "voice": true},
+      "ease": 2, "install": {}
+    },
+    {
+      "id": "gpt4all", "name": "GPT4All", "summary": "Simple desktop chat app. Its last release was in February 2025.",
+      "homepage": "https://github.com/nomic-ai/gpt4all", "download_url": "https://github.com/nomic-ai/gpt4all/releases", "docs_url": "https://docs.gpt4all.io",
+      "default_port": 4891, "adapter": "openai", "process_names": ["gpt4all", "chat.exe"], "binary": null,
+      "release_feed": {"type": "github", "repo": "nomic-ai/gpt4all"},
+      "platforms": {"windows": ["cuda", "vulkan", "cpu"], "macos": ["metal"], "linux": ["cuda", "vulkan", "cpu"]},
+      "features": {"chat": true, "tools": false, "vision": false, "embeddings": true, "image": false, "video": false, "voice": false},
+      "ease": 2, "install": {}
+    }
+  ]
+}

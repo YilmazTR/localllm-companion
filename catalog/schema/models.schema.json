@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "models"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "family",
+          "source",
+          "source_url",
+          "runtimes",
+          "parameters_b",
+          "context_length",
+          "license",
+          "capabilities",
+          "architecture",
+          "release_year",
+          "quantizations",
+          "default_quantization"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "ollama",
+              "huggingface"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "runtimes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parameters_b": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "context_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "release_year": {
+            "type": "integer"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "chat",
+                "coding",
+                "agents",
+                "vision",
+                "image-gen",
+                "video-gen",
+                "speech-to-text",
+                "text-to-speech",
+                "embeddings"
+              ]
+            }
+          },
+          "architecture": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "layers",
+              "kv_full_elements",
+              "kv_window_elements"
+            ],
+            "properties": {
+              "layers": {
+                "type": "integer"
+              },
+              "kv_full_elements": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kv_window_elements": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sliding_window": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "moe": {
+                "type": "boolean"
+              },
+              "active_parameters_b": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "quantizations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "tag",
+                "file_size_bytes",
+                "min_vram_gb",
+                "min_ram_gb"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "file_size_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "largest_file_bytes": {
+                  "type": "integer"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "min_vram_gb": {
+                  "type": "number"
+                },
+                "min_ram_gb": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "default_quantization": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
