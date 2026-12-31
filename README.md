@@ -1,11 +1,89 @@
 # LocalLLM Companion
 
-A desktop app that checks what your computer can run, installs local LLM runtimes with your consent, and manages their models.
+A desktop app that checks what your computer can run, installs local LLM runtimes with your consent, manages their models, and shows whether they are working or stuck. Everything runs locally, with no telemetry.
+
+| Page | What it does |
+| --- | --- |
+| Dashboard | Hardware, runtime ranking, best model per purpose, capability matrix, estimated speed, install assistant |
+| Models | Finds runtimes (Automatic) or uses your addresses and folders (Manual), model details, token limits, updates |
+| Activity | Live state, tokens, speed, queue, CPU/GPU/RAM, stall warnings with evidence, token counting proxy |
+| Updates | Compares installed versions and model digests with an update feed, on your computer |
+| Settings | Refresh and stall timing, catalog and feed addresses, manual endpoints, theme |
 
 ## Setup
 
-Requires Python 3.11+, Node 20+, Rust, and the [Tauri system packages](https://tauri.app/start/prerequisites/).
+You need Python 3.11+, Node 20+, Rust, and the [Tauri system packages](https://tauri.app/start/prerequisites/).
 
-    make setup
-    make dev        # desktop app
-    make test       # pytest and vitest
+    make setup      # Python virtual environment and npm packages
+    make dev        # run the desktop app
+    make dev-web    # or run it in a browser, without Rust
+
+Windows without `make`: 
+
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -e ".[dev]"
+    npm ci
+    npm run tauri dev
+
+## Test
+
+    make test       # catalog validation, pytest, vitest
+    make lint       # ruff and TypeScript
+    npx playwright install chromium && make e2e     # browser and accessibility tests
+    LIVE=1 npx playwright test                      # also uses a real Ollama with granite4:350m
+
+The live test freezes Ollama's worker process for a few seconds to prove that stall detection works.
+
+## Build installers
+
+    make build      # packages the Python service, then builds for the current system
+
+Installers land in `src-tauri/target/release/bundle/`. They are not code-signed, so macOS and Windows will warn before opening them. Each system must build its own installer.
+
+## Update feed
+
+    make feed       # writes feed.json, feed.xml and index.html to public-feed/
+
+`.github/workflows/weekly-feed.yml` runs this every Monday and publishes it with GitHub Pages. Turn on Pages with "GitHub Actions" as the source, then put `https://<you>.github.io/<repo>/feed.json` in Settings. Without an address, the app uses the feed snapshot it shipped with.
+
+## Project structure
+
+    catalog/            runtimes.json, models.json, gpus.json, feed.json and JSON schemas
+    sidecar/companion/  Python service: detection, scoring, installs, connectors, monitor, proxy
+    sidecar/tests/      pytest
+    src/                React interface and vitest tests
+    src-tauri/          Desktop shell (Rust)
+    feedgen/            Update feed generator
+    scripts/            Catalog builder, packaging, development helpers
+    e2e/                Playwright tests
+    docs/               architecture.md, catalog-schema.md
+
+## Platform status
+
+| | Linux x64 | macOS | Windows |
+| --- | --- | --- | --- |
+| App window and packaged build | Tested (Ubuntu 26.04) | Untested | Untested |
+| CPU, RAM, disk detection | Tested | Untested | Untested |
+| GPU detection and live use | Sample output only | Sample output only | Sample output only |
+| Ollama install through the app | Tested | Untested | Untested |
+| Other install recipes | Untested | Untested | Untested |
+
+"Sample output only" means the code reads recorded or made-up tool output correctly in tests, but has never met a real GPU.
+
+Tested against real servers: Ollama 0.40.26, llama.cpp build 13719, LM Studio (headless). Jan, KoboldCpp, vLLM, GPT4All and ComfyUI use generic adapters that have not been tried with the real programs. `.github/workflows/ci.yml` is ready to run the unit tests on all three systems, but has not been run yet.
+
+## What is estimated
+
+- All speed figures, and all memory figures before a model is loaded. The formulas are in [docs/architecture.md](docs/architecture.md).
+- GPU memory bandwidth in `catalog/gpus.json` was entered by hand and not checked against vendor pages. Treat speed estimates as rough.
+- "Best model" rankings follow a simple rule (fit, speed, size, age), not benchmark scores.
+- Without the counting proxy, Ollama and LM Studio activity is inferred from processor use and labelled "inferred".
+
+## Known limitations
+
+- Live GPU use is read for NVIDIA, for AMD on Linux, and for Apple Silicon. On other systems the GPU is "unknown", and idle-based stall detection stays off rather than guessing.
+- The proxy counts only requests sent to its address, and counts one text chunk as one token until the runtime reports the exact total.
+- A long prompt with no progress reporting can look like a stall. Raise "Extra patience while reading a prompt" if that happens.
+- LM Studio publishes no file digests or version number through its API, so updates cannot be compared.
+- The feed covers only models in the catalog. For any other Ollama model, "Check for updates" asks its registry directly.
+- Restarting a runtime is suggested, not done for you.

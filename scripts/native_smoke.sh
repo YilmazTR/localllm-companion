@@ -10,6 +10,6 @@ sleep 1
 export COMPANION_DATA_DIR="${COMPANION_DATA_DIR:-$(mktemp -d)}"
 dbus-run-session -- "$bin" >/tmp/native_smoke.log 2>&1 &
 sleep "$secs"; import -window root "$out"
-pkill -f "$bin"; sleep 2
+pkill -f "^$bin"; sleep 2   # anchored, so it does not match this script
 if pgrep -f "companion-sidecar|-m companion" >/dev/null; then echo "FAIL: sidecar still running"; exit 1; fi
 echo "ok: sidecar stopped with the window"

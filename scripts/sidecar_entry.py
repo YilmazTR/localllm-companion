@@ -1,6 +1,5 @@
 """Entry point for the packaged sidecar."""
-import runpy
+from companion.__main__ import main
 
-import companion.api  # noqa: F401  (tells PyInstaller what to include)
-
-runpy.run_module("companion.__main__", run_name="__main__")
+if __name__ == "__main__":
+    main()
