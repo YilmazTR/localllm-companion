@@ -1,0 +1,61 @@
+name: Installers
+# Started by hand or by a version tag: macOS minutes count tenfold on private repositories.
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+permissions: { contents: read }
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest, bundle: nsis }
+          - { name: macos-apple-silicon, os: macos-15, bundle: dmg }
+          - { name: macos-intel, os: macos-15-intel, bundle: dmg }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: pip install -e ".[dev]" pillow
+      - run: npm ci
+      - run: python scripts/build_sidecar.py
+      - run: npx tauri build --bundles ${{ matrix.bundle }} --config src-tauri/tauri.release.conf.json
+      - name: Collect the installer
+        run: |
+          mkdir out
+          cp src-tauri/target/release/bundle/${{ matrix.bundle }}/*.{exe,dmg} out/ 2>/dev/null || true
+          cd out && ls *.*
+          python -c "import hashlib,pathlib; [print(hashlib.sha256(p.read_bytes()).hexdigest(), '', p.name) for p in sorted(pathlib.Path('.').iterdir())]" > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt . && cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with: { name: "installer-${{ matrix.name }}", path: out, if-no-files-found: error }
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem out/*.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)" }
+          $app = Join-Path $env:LOCALAPPDATA 'LocalLLM Companion\localllm-companion.exe'
+          if (-not (Test-Path $app)) { throw "Not installed at $app" }
+          "APP=$app" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Install (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg out/*.dmg
+          cp -R "/tmp/dmg/LocalLLM Companion.app" /Applications/
+          hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 "/Applications/LocalLLM Companion.app"
+          echo "APP=/Applications/LocalLLM Companion.app/Contents/MacOS/localllm-companion" >> "$GITHUB_ENV"
+      - name: Open the installed app
+        run: python scripts/smoke_installed.py "$APP" "screenshot-${{ matrix.name }}.png"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "screenshot-${{ matrix.name }}", path: "screenshot-*.png", if-no-files-found: warn }

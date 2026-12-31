@@ -1,1 +1,6 @@
-{ "bundle": { "externalBin": ["binaries/companion-sidecar"] } }
+{
+  "bundle": {
+    "externalBin": ["binaries/companion-sidecar"],
+    "macOS": { "signingIdentity": "-", "hardenedRuntime": false }
+  }
+}
