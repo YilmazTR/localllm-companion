@@ -6,7 +6,7 @@ import { Badge, Button, Card, cx, FIT_TONE, Loading, Meter, Notice, PageHead } f
 import { get, post, put } from "../lib/api";
 import { bytes, tokens } from "../lib/format";
 import { useGet } from "../lib/hooks";
-import type { FoundRuntime, InstalledModel, ModelDetail, QueueJob, RuntimeScan, Settings, UpdateCheck } from "../lib/types";
+import type { FoundRuntime, InstalledModel, ModelDetail, QueueJob, RuntimeScan, Settings, UpdateCheck, Updates } from "../lib/types";
 
 const isActive = (j: QueueJob) => j.status === "queued" || j.status === "running";
 
@@ -38,7 +38,7 @@ function ModelRow({ m, check, children }: { m: InstalledModel; check?: UpdateChe
     </li>);
 }
 
-function RuntimeModels({ rt, jobs, refreshQueue }: { rt: FoundRuntime; jobs: QueueJob[]; refreshQueue: () => void }) {
+function RuntimeModels({ rt, jobs, refreshQueue, updates }: { updates?: Updates | null; rt: FoundRuntime; jobs: QueueJob[]; refreshQueue: () => void }) {
   const q = encodeURIComponent(rt.key);
   const { data, error, reload } = useGet<{ models: InstalledModel[]; can_pull: boolean; can_unload: boolean; pull_hint: string }>(`/api/models?key=${q}`);
   const [checks, setChecks] = useState<Record<string, UpdateCheck>>({});
@@ -46,10 +46,13 @@ function RuntimeModels({ rt, jobs, refreshQueue }: { rt: FoundRuntime; jobs: Que
   const [msg, setMsg] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
   const [open, setOpen] = useState<InstalledModel | null>(null);
   const [name, setName] = useState("");
+  // The feed flags updates up front. A live check, or a finished download, replaces that.
+  const [useFeed, setUseFeed] = useState(true);
+  const hint = (id: string): UpdateCheck | undefined => useFeed ? updates?.models.find((x) => x.key === rt.key && x.model === id && x.state === "available") : undefined;
   const mine = jobs.filter((j) => j.key === rt.key);
   const finished = mine.filter((j) => j.status === "done").length;
   const last = useRef(finished);
-  useEffect(() => { if (finished > last.current) { reload(); setChecks({}); } last.current = finished; }, [finished, reload]);
+  useEffect(() => { if (finished > last.current) { reload(); setChecks({}); setUseFeed(false); } last.current = finished; }, [finished, reload]);
   const guard = async (what: string, f: () => Promise<void>) => { setBusy(what); setMsg(null); try { await f(); } catch (e) { setMsg({ tone: "bad", text: (e as Error).message }); } setBusy(""); };
   const updatable = (data?.models ?? []).filter((m) => m.can_update);
   const check = async () => { const r = await post<Record<string, UpdateCheck>>("/api/models/check", { key: rt.key, models: updatable.map((m) => m.id) }); setChecks(r); return r; };
@@ -69,7 +72,7 @@ function RuntimeModels({ rt, jobs, refreshQueue }: { rt: FoundRuntime; jobs: Que
         {!data && !error && <Loading label="Reading models" />}
         {data && !data.models.length && <p className="text-soft">No models installed yet.</p>}
         {data && <ul>{data.models.map((m) => (
-          <ModelRow key={m.id} m={m} check={checks[m.id]}>
+          <ModelRow key={m.id} m={m} check={checks[m.id] ?? hint(m.id)}>
             <Button aria-label={`Details for ${m.name}`} onClick={() => setOpen(m)}>Details</Button>
             {m.loaded && data.can_unload && <Button aria-label={`Unload ${m.name}`} busy={busy === `u${m.id}`} disabled={!!busy} onClick={() => guard(`u${m.id}`, async () => { await post("/api/models/unload", { key: rt.key, model: m.id }); reload(); })}>Unload</Button>}
             {m.can_update && data.can_pull && <Button aria-label={`Update model ${m.name}`} disabled={!!busy || mine.some((j) => j.model === m.id && isActive(j))} onClick={() => guard(`p${m.id}`, () => enqueue([m.id]))}>Update model</Button>}
@@ -95,7 +98,7 @@ function Folder({ path }: { path: string }) {
     </Card>);
 }
 
-export function ModelsPage({ settings, onSaved }: { settings: Settings | null; onSaved: (s: Settings) => void }) {
+export function ModelsPage({ settings, onSaved, updates }: { updates?: Updates | null; settings: Settings | null; onSaved: (s: Settings) => void }) {
   const { data, error, loading, reload } = useGet<RuntimeScan>("/api/runtimes");
   const [picked, setPicked] = useState<string | null>(null);
   const [jobs, setJobs] = useState<QueueJob[]>([]);
@@ -127,12 +130,12 @@ export function ModelsPage({ settings, onSaved }: { settings: Settings | null; o
         {data && <Card title="Runtimes">
           {!data.runtimes.length && !data.folders.length ? (mode === "manual" ? <p className="text-soft">Add an endpoint and save it to connect.</p> : <p className="text-soft">No runtime was found. <a className="font-medium text-accent underline" href="#dashboard">Choose one to install on the Dashboard</a>, or switch to Manual.</p>) : (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.runtimes.map((r) => {
-              const body = <><span className="flex w-full items-center justify-between gap-2 font-medium">{r.name}<Badge tone={r.status === "running" ? "good" : r.health.kind === "auth" ? "warn" : "plain"}>{r.status === "running" ? "Running" : r.health.kind === "auth" ? "Needs key" : "Not running"}</Badge></span><span className="mt-1 block text-sm break-words text-soft">{r.status === "running" ? `${r.host}:${r.port}${r.version ? `, version ${r.version}` : ""}` : r.health.message}</span></>;
+              const body = <><span className="flex w-full items-center justify-between gap-2 font-medium">{r.name}<Badge tone={r.status === "running" ? "good" : r.health.kind === "auth" ? "warn" : "plain"}>{r.status === "running" ? "Running" : r.health.kind === "auth" ? "Needs key" : "Not running"}</Badge></span><span className="mt-1 block text-sm break-words text-soft">{r.status === "running" ? `${r.host}:${r.port}${r.version ? `, version ${r.version}` : ""}` : r.health.message}</span>{updates?.runtimes.some((u) => u.key === r.key && u.state === "available") && <span className="mt-2 block"><Badge tone="warn">Update available</Badge></span>}</>;
               return <li key={r.key}>{r.status === "running" ? <button type="button" aria-pressed={current?.key === r.key} onClick={() => setPicked(r.key)} className={cx("flex h-full w-full flex-col justify-start rounded-xl border p-4 text-left", current?.key === r.key ? "border-accent ring-1 ring-accent" : "border-line hover:bg-sunk")}>{body}</button> : <div className="h-full rounded-xl border border-line p-4">{body}</div>}</li>;
             })}</ul>)}
         </Card>}
         <Queue jobs={jobs} refresh={refreshQueue} />
-        {current && <RuntimeModels key={current.key} rt={current} jobs={jobs} refreshQueue={refreshQueue} />}
+        {current && <RuntimeModels key={current.key} rt={current} updates={updates} jobs={jobs} refreshQueue={refreshQueue} />}
         {data?.folders.map((f) => <Folder key={f.path} path={f.path} />)}
       </div>
     </>);

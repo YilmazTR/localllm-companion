@@ -57,3 +57,9 @@ export interface LiveSnapshot {
   machine: { cpu_pct: number; ram_used_gb: number; ram_total_gb: number; gpus: { name: string; util: number | null; vram_used_gb: number | null; vram_total_gb: number | null }[] } | null;
   recent: { id: string; model: string; tokens: number | null; exact: boolean; tps: number | null; ttft: number | null; seconds: number; status: "done" | "stopped" | "failed" }[];
 }
+export interface Updates {
+  generated_at: string; source: "bundled" | "downloaded"; configured: boolean; warning: string | null; problems: string[];
+  runtimes: { key: string; name: string; installed: string | null; latest: string; url: string; state: UpdateCheck["state"]; reason: string }[];
+  models: { key: string; runtime: string; model: string; state: UpdateCheck["state"]; reason: string }[];
+  news: { id: string; kind: string; title: string; url: string; summary: string; date: string }[];
+}

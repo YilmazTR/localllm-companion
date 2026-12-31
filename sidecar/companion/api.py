@@ -15,6 +15,8 @@ from .catalog import Catalog
 from .installer import Installer, InstallError
 from .manage import Manager
 from .manage import add_routes as add_manage_routes
+from .feed import FeedStore
+from .feed import add_routes as add_feed_routes
 from .monitor import Monitor
 from .monitor import add_routes as add_monitor_routes
 from .settings import Settings, Store, data_dir
@@ -44,6 +46,7 @@ class State:
         self._hw: dict | None = None
         self.manager = Manager(self)
         self.monitor = Monitor(self)
+        self.feed = FeedStore(data_dir() / "feed-cache.json")
 
     def machine(self, profile: str | None = None, refresh: bool = False) -> dict:
         if profile and profile != "this-machine":
@@ -169,4 +172,5 @@ def create_app(token: str) -> FastAPI:
 
     add_manage_routes(app, st)
     add_monitor_routes(app, st)
+    add_feed_routes(app, st)
     return app

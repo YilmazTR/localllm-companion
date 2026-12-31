@@ -1,0 +1,581 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-31T17:44:39Z",
+ "runtimes": {
+  "ollama": {
+   "name": "Ollama",
+   "version": "v0.40.26",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+   "published_at": "2026-12-25T00:38:52Z",
+   "summary": "More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) Faster streaming of long responses through the OpenAI-compatible…",
+   "build": null,
+   "stale": false
+  },
+  "lmstudio": {
+   "name": "LM Studio",
+   "version": "0.4.32",
+   "url": "https://lmstudio.ai/",
+   "published_at": null,
+   "summary": "",
+   "build": null,
+   "stale": false
+  },
+  "llama.cpp": {
+   "name": "llama.cpp",
+   "version": "v1.3.0",
+   "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+   "published_at": "2026-12-31T14:33:25Z",
+   "summary": "llama.cpp v1.3.0 adds Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2, Glimmer 1.5 and HY4 Flash DFly2 support, expands MoE caching with a disk-backed host tier, warmup and automatic fitting, and adds BF16 activations, sparse-KV…",
+   "build": 13874,
+   "stale": false
+  },
+  "jan": {
+   "name": "Jan",
+   "version": "v0.8.8",
+   "url": "https://github.com/janhq/jan/releases/tag/v0.8.8",
+   "published_at": "2026-10-28T03:35:16Z",
+   "summary": "Jan v0.8.8: security fixes, llama.cpp 0.7.0, and Trusted Hosts for the local API A security update to v0.8.7. We recommend updating. Your data and settings carry over; a few behaviours change, listed under What you might notice. Links in chat open in your browser. Links in model…",
+   "build": null,
+   "stale": false
+  },
+  "koboldcpp": {
+   "name": "KoboldCpp",
+   "version": "v1.127.1",
+   "url": "https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1",
+   "published_at": "2026-12-23T15:34:19Z",
+   "summary": "NEW: Added support from upstream for various new textgen models, including Muse Glimmer 1.5 30B, and Mistral NemoChonk Nano 95BA7B NEW: Added optional .srt transcription option (subtitle generation with timestamp) to whisper transcriptions. NEW: Added support for tiny-voca TTS…",
+   "build": null,
+   "stale": false
+  },
+  "vllm": {
+   "name": "vLLM",
+   "version": "v0.36.0",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+   "published_at": "2026-12-25T10:21:27Z",
+   "summary": "This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with…",
+   "build": null,
+   "stale": false
+  },
+  "comfyui": {
+   "name": "ComfyUI",
+   "version": "v0.50.0",
+   "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+   "published_at": "2026-12-23T23:44:35Z",
+   "summary": "Optimize resident quantized weights for GEMM by @rattus128 in #17861 Fix portable release CI. by @comfyanonymous in #18461 Update workflow templates to v0.11.136 by @comfyui-wiki in #18463 Use comfy-kitchen mesh ops on HIP as well as CUDA by @0xDELUXA in #17581 Support bundled…",
+   "build": null,
+   "stale": false
+  },
+  "gpt4all": {
+   "name": "GPT4All",
+   "version": "v3.10.0",
+   "url": "https://github.com/nomic-ai/gpt4all/releases/tag/v3.10.0",
+   "published_at": "2025-02-25T00:41:39Z",
+   "summary": "The Add Model page now has a dedicated tab for remote model providers. Groq, OpenAI, and Mistral remote models are now easier to configure. CUDA Compatibility: GPUs with CUDA compute capability 5.0 such as the GTX 750 are now supported by the CUDA backend. New Model: The non-MoE…",
+   "build": null,
+   "stale": false
+  }
+ },
+ "models": {
+  "CohereLabs/cohere-transcribe-2.0-nano": {
+   "name": "Cohere Transcribe 2.0 Nano",
+   "source": "huggingface",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "digest": "d99838e261282b5198596c33d7a106ca66230ff0",
+   "stale": false
+  },
+  "Comfy-Org/Krea-2": {
+   "name": "Krea 2 Turbo",
+   "source": "huggingface",
+   "url": "https://huggingface.co/Comfy-Org/Krea-2",
+   "digest": "588feaf955b08b9ac4723eeb751752ab045dba71",
+   "stale": false
+  },
+  "Comfy-Org/Wan-2.2": {
+   "name": "Wan 2.2 TI2V 5B",
+   "source": "huggingface",
+   "url": "https://huggingface.co/Comfy-Org/Wan-2.2",
+   "digest": "5df3a4a3ed0628002308022198249dbbbd045d09",
+   "stale": false
+  },
+  "Comfy-Org/flux1-schnell": {
+   "name": "FLUX.1 schnell",
+   "source": "huggingface",
+   "url": "https://huggingface.co/Comfy-Org/flux1-schnell",
+   "digest": "d31e04067066d92c55ece2b01748dcc337725d7a",
+   "stale": false
+  },
+  "Comfy-Org/z_image_turbo": {
+   "name": "Z-Image Turbo",
+   "source": "huggingface",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo",
+   "digest": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+   "stale": false
+  },
+  "Lightricks/LTX-2.5": {
+   "name": "LTX 2.5 22B Distilled",
+   "source": "huggingface",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "digest": "69ecadd4932572caf956135d41cbcdbd697aa442",
+   "stale": false
+  },
+  "bge-m3:567m": {
+   "name": "BGE-M3",
+   "source": "ollama",
+   "url": "https://ollama.com/library/bge-m3",
+   "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+   "stale": false
+  },
+  "bonsai-2:27b": {
+   "name": "Bonsai 2 27B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/bonsai-2",
+   "digest": "f3c4f42086593225d8be9bb4270658d0e05f5232fb2b5e8faa49ef74d2cc843a",
+   "stale": false
+  },
+  "bonsai-2:4b": {
+   "name": "Bonsai 2 4B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/bonsai-2",
+   "digest": "93edd652c9326fb1e782c1f54e997ce6a46e2351c763777db0c63b8a51cf6bec",
+   "stale": false
+  },
+  "bonsai-2:9b": {
+   "name": "Bonsai 2 9B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/bonsai-2",
+   "digest": "c8b5462f8688647fe0b53568e3c00181ada5f05300aa4bf00695f2902f4d388e",
+   "stale": false
+  },
+  "devstral-small-2:24b": {
+   "name": "Devstral Small 2 24B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/devstral-small-2",
+   "digest": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8",
+   "stale": false
+  },
+  "devstral-small-2:24b-instruct-2512-fp16": {
+   "name": "Devstral Small 2 24B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/devstral-small-2",
+   "digest": "15c77ff5438a4529f97d2ea566a1bc65f948f7a0ea403081b348a9b4b1796766",
+   "stale": false
+  },
+  "devstral-small-2:24b-instruct-2512-q8_0": {
+   "name": "Devstral Small 2 24B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/devstral-small-2",
+   "digest": "691a8e03a6ddebb30a33a53c498c8a4a7078dd3e62863e21c07850f7eb9d759a",
+   "stale": false
+  },
+  "embeddinggemma-2:740m": {
+   "name": "EmbeddingGemma 2 740M",
+   "source": "ollama",
+   "url": "https://ollama.com/library/embeddinggemma-2",
+   "digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+   "stale": false
+  },
+  "embeddinggemma:300m": {
+   "name": "EmbeddingGemma 300M",
+   "source": "ollama",
+   "url": "https://ollama.com/library/embeddinggemma",
+   "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+   "stale": false
+  },
+  "embeddinggemma:300m-qat-q8_0": {
+   "name": "EmbeddingGemma 300M",
+   "source": "ollama",
+   "url": "https://ollama.com/library/embeddinggemma",
+   "digest": "e84a7acc23943b7a589852cf6da122f0b925631b7884f297a001303dff54ffe6",
+   "stale": false
+  },
+  "flint-1.1:40b-a2b-gguf-bf16": {
+   "name": "Flint 1.1 40B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/flint-1.1",
+   "digest": "0435d790d3e40c891af80daf212486b8aa7c08a7d396432887be8c6a3503f1ca",
+   "stale": false
+  },
+  "flint-1.1:40b-a2b-q4_K_M": {
+   "name": "Flint 1.1 40B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/flint-1.1",
+   "digest": "30fdf40783d20f2dff249039dc7e55afa3121e68d82285824b8224b44460de28",
+   "stale": false
+  },
+  "gemma4:12b": {
+   "name": "Gemma 4 12B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+   "stale": false
+  },
+  "gemma4:12b-it-bf16": {
+   "name": "Gemma 4 12B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "54f4a2f82e7ccc792d15023bc40e8b679869c355cacb508c23ae618705ddb4c1",
+   "stale": false
+  },
+  "gemma4:12b-it-q8_0": {
+   "name": "Gemma 4 12B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "41c402fdddc2a87e40a4391caa400961e93786383fbb92a88fc764c333c25322",
+   "stale": false
+  },
+  "gemma4:26b": {
+   "name": "Gemma 4 26B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+   "stale": false
+  },
+  "gemma4:26b-a4b-it-bf16": {
+   "name": "Gemma 4 26B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "9a4c87d0c8bcb85a3b9cb85c33bffecd5e3db096f4a412d6a4019b2a014dcaf8",
+   "stale": false
+  },
+  "gemma4:26b-a4b-it-q8_0": {
+   "name": "Gemma 4 26B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "0755fafe4094b75467a04c7db6b9bc8b022d576711918b7cce410d55846abc88",
+   "stale": false
+  },
+  "gemma4:31b": {
+   "name": "Gemma 4 31B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+   "stale": false
+  },
+  "gemma4:31b-it-bf16": {
+   "name": "Gemma 4 31B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "df1661a2a6aaa94faf24bbaf23a691877a27d0e6052598f105a225618a079e76",
+   "stale": false
+  },
+  "gemma4:31b-it-q8_0": {
+   "name": "Gemma 4 31B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "ac97b596ee1f1eca8cc5e35b7aab3226051c0204cd8324f3de4e0bb46b00c533",
+   "stale": false
+  },
+  "gemma4:e2b": {
+   "name": "Gemma 4 E2B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+   "stale": false
+  },
+  "gemma4:e2b-it-bf16": {
+   "name": "Gemma 4 E2B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "5b971d662d973c21acb3a7c7da8176cf31b36fe63b7dd8c48c67a4e58e3a78f3",
+   "stale": false
+  },
+  "gemma4:e2b-it-q8_0": {
+   "name": "Gemma 4 E2B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "8cb19ff6df848ad9b9bf55cea35e47c3d877d3dc2d724a5b5f126fb28398b242",
+   "stale": false
+  },
+  "gemma4:e4b": {
+   "name": "Gemma 4 E4B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+   "stale": false
+  },
+  "gemma4:e4b-it-bf16": {
+   "name": "Gemma 4 E4B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "c893c1170d920464e7362b3a2730eafba6b75bc3207e5702c35a667ee444d9b4",
+   "stale": false
+  },
+  "gemma4:e4b-it-q8_0": {
+   "name": "Gemma 4 E4B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gemma4",
+   "digest": "3721c8128dc2e6cabed512039c22f63629c0ad6786b0fc852a9e4da47a6953f3",
+   "stale": false
+  },
+  "ggerganov/whisper.cpp": {
+   "name": "Whisper Small",
+   "source": "huggingface",
+   "url": "https://huggingface.co/ggerganov/whisper.cpp",
+   "digest": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "stale": false
+  },
+  "gpt-oss:120b": {
+   "name": "gpt-oss 120B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gpt-oss",
+   "digest": "714d86958b6e870a9320e78126ac1ce3477727a1cd9bf7194b8ace0d84c62fd8",
+   "stale": false
+  },
+  "gpt-oss:20b": {
+   "name": "gpt-oss 20B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/gpt-oss",
+   "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+   "stale": false
+  },
+  "granite4:3b": {
+   "name": "Granite 4 3B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/granite4",
+   "digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+   "stale": false
+  },
+  "hexgrad/Kokoro-82M": {
+   "name": "Kokoro 82M",
+   "source": "huggingface",
+   "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "digest": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+   "stale": false
+  },
+  "inkling-2-mini:26b-a5b-iq4_NL": {
+   "name": "Inkling 2 Mini 26B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/inkling-2-mini",
+   "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+   "stale": false
+  },
+  "lfm3:1.7b": {
+   "name": "LFM3 1.7B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/lfm3",
+   "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+   "stale": false
+  },
+  "lfm3:1.7b-q8_0": {
+   "name": "LFM3 1.7B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/lfm3",
+   "digest": "a329e3b38ec2bb26c1bcd74c84acca3a8965e4d7d22c5b2f70ab5bcedc399984",
+   "stale": false
+  },
+  "llama3.2:3b": {
+   "name": "Llama 3.2 3B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/llama3.2",
+   "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+   "stale": false
+  },
+  "llama3.2:3b-instruct-fp16": {
+   "name": "Llama 3.2 3B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/llama3.2",
+   "digest": "195a8c01d91ec3cb1e0aad4624a51f2602c51fa7d96110f8ab5a20c84081804d",
+   "stale": false
+  },
+  "llama3.2:3b-instruct-q8_0": {
+   "name": "Llama 3.2 3B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/llama3.2",
+   "digest": "e410b836fe6132b8c5e09bd83156dab0ce2c19f371e0bce2d77e993f8a65241a",
+   "stale": false
+  },
+  "mistral-5-nano:95b-a7b-gguf-bf16": {
+   "name": "Mistral 5 Nano 95B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/mistral-5-nano",
+   "digest": "dc8489df612384c1c49cc519969d97965a404922fa179452ab2f6433c3c08c5f",
+   "stale": false
+  },
+  "mistral-5-nano:95b-a7b-q4_K_M": {
+   "name": "Mistral 5 Nano 95B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/mistral-5-nano",
+   "digest": "2b1be44154eb6664b7df20f04238136ee3b2b12ba515c895e26bc2174ba328e0",
+   "stale": false
+  },
+  "muse-glimmer-1.5:30b": {
+   "name": "Muse Glimmer 1.5 30B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/muse-glimmer-1.5",
+   "digest": "3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf",
+   "stale": false
+  },
+  "muse-glimmer-1.5:30b-gguf-bf16": {
+   "name": "Muse Glimmer 1.5 30B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/muse-glimmer-1.5",
+   "digest": "f768d50e1b7aac766d3e24d18ed785e0ab74a9938c1305cc002bd62dc4c5040c",
+   "stale": false
+  },
+  "nomic-embed-text:v1.5": {
+   "name": "Nomic Embed Text v1.5",
+   "source": "ollama",
+   "url": "https://ollama.com/library/nomic-embed-text",
+   "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+   "stale": false
+  },
+  "openbmb/VoxCPM2": {
+   "name": "VoxCPM 2",
+   "source": "huggingface",
+   "url": "https://huggingface.co/openbmb/VoxCPM2",
+   "digest": "7936080b41163874f38610f46f438e2c0757f9fd",
+   "stale": false
+  },
+  "phi4-mini:3.8b": {
+   "name": "Phi-4 Mini 3.8B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/phi4-mini",
+   "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+   "stale": false
+  },
+  "phi4-mini:3.8b-fp16": {
+   "name": "Phi-4 Mini 3.8B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/phi4-mini",
+   "digest": "bd71721a0e80972aa68bd0f8999c6f3cfe32df211fe8def2d9490b508ada5e68",
+   "stale": false
+  },
+  "phi4-mini:3.8b-q8_0": {
+   "name": "Phi-4 Mini 3.8B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/phi4-mini",
+   "digest": "0be8e69791811df9c91db1286c7fa09df489b4d075def36de77f050a4394f214",
+   "stale": false
+  },
+  "qwen3-coder:30b": {
+   "name": "Qwen3 Coder 30B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3-coder",
+   "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+   "stale": false
+  },
+  "qwen3-coder:30b-a3b-fp16": {
+   "name": "Qwen3 Coder 30B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3-coder",
+   "digest": "0d2a10a65d2f1fe2947da8757e0ffe34e6e2f0b91c9e97fa031a715b2cd245ef",
+   "stale": false
+  },
+  "qwen3-coder:30b-a3b-q8_0": {
+   "name": "Qwen3 Coder 30B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3-coder",
+   "digest": "7b438a19895a90821e60a42ed894cd40e746082200dff6aa5a4285b529e2a4a5",
+   "stale": false
+  },
+  "qwen3-embedding:0.6b": {
+   "name": "Qwen3 Embedding 0.6B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3-embedding",
+   "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+   "stale": false
+  },
+  "qwen3-embedding:0.6b-fp16": {
+   "name": "Qwen3 Embedding 0.6B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3-embedding",
+   "digest": "67a7592a8852b7b36f6328cdec193cfb7639769f5edf344ba709b088b2a51042",
+   "stale": false
+  },
+  "qwen3.8:27b": {
+   "name": "Qwen 3.8 27B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3.8",
+   "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+   "stale": false
+  },
+  "qwen3.8:27b-q8_0": {
+   "name": "Qwen 3.8 27B",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen3.8",
+   "digest": "8f5fb6b71ea00052cbe8545738c55ce61112c4e571cb60ca4dad00b131766039",
+   "stale": false
+  },
+  "qwen4:35b-a3b-gguf-bf16": {
+   "name": "Qwen 4 35B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen4",
+   "digest": "4e15af4fac86adaf03a8f4749eca36438e280d748196703ce119f1ee44fe17d4",
+   "stale": false
+  },
+  "qwen4:35b-a3b-q4_K_M": {
+   "name": "Qwen 4 35B MoE",
+   "source": "ollama",
+   "url": "https://ollama.com/library/qwen4",
+   "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+   "stale": false
+  }
+ },
+ "news": [
+  {
+   "id": "runtime:lmstudio:0.4.32",
+   "kind": "runtime",
+   "title": "LM Studio 0.4.32",
+   "url": "https://lmstudio.ai/",
+   "summary": "The source gives no release date. The date shown is when this version was first seen.",
+   "date": "2026-12-31T17:44:39Z"
+  },
+  {
+   "id": "runtime:llama.cpp:v1.3.0",
+   "kind": "runtime",
+   "title": "llama.cpp v1.3.0",
+   "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+   "summary": "llama.cpp v1.3.0 adds Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2, Glimmer 1.5 and HY4 Flash DFly2 support, expands MoE caching with a disk-backed host tier, warmup and automatic fitting, and adds BF16 activations, sparse-KV…",
+   "date": "2026-12-31T14:33:25Z"
+  },
+  {
+   "id": "runtime:vllm:v0.36.0",
+   "kind": "runtime",
+   "title": "vLLM v0.36.0",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+   "summary": "This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with…",
+   "date": "2026-12-25T10:21:27Z"
+  },
+  {
+   "id": "runtime:ollama:v0.40.26",
+   "kind": "runtime",
+   "title": "Ollama v0.40.26",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+   "summary": "More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) Faster streaming of long responses through the OpenAI-compatible…",
+   "date": "2026-12-25T00:38:52Z"
+  },
+  {
+   "id": "runtime:comfyui:v0.50.0",
+   "kind": "runtime",
+   "title": "ComfyUI v0.50.0",
+   "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+   "summary": "Optimize resident quantized weights for GEMM by @rattus128 in #17861 Fix portable release CI. by @comfyanonymous in #18461 Update workflow templates to v0.11.136 by @comfyui-wiki in #18463 Use comfy-kitchen mesh ops on HIP as well as CUDA by @0xDELUXA in #17581 Support bundled…",
+   "date": "2026-12-23T23:44:35Z"
+  },
+  {
+   "id": "runtime:koboldcpp:v1.127.1",
+   "kind": "runtime",
+   "title": "KoboldCpp v1.127.1",
+   "url": "https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1",
+   "summary": "NEW: Added support from upstream for various new textgen models, including Muse Glimmer 1.5 30B, and Mistral NemoChonk Nano 95BA7B NEW: Added optional .srt transcription option (subtitle generation with timestamp) to whisper transcriptions. NEW: Added support for tiny-voca TTS…",
+   "date": "2026-12-23T15:34:19Z"
+  },
+  {
+   "id": "runtime:jan:v0.8.8",
+   "kind": "runtime",
+   "title": "Jan v0.8.8",
+   "url": "https://github.com/janhq/jan/releases/tag/v0.8.8",
+   "summary": "Jan v0.8.8: security fixes, llama.cpp 0.7.0, and Trusted Hosts for the local API A security update to v0.8.7. We recommend updating. Your data and settings carry over; a few behaviours change, listed under What you might notice. Links in chat open in your browser. Links in model…",
+   "date": "2026-10-28T03:35:16Z"
+  },
+  {
+   "id": "runtime:gpt4all:v3.10.0",
+   "kind": "runtime",
+   "title": "GPT4All v3.10.0",
+   "url": "https://github.com/nomic-ai/gpt4all/releases/tag/v3.10.0",
+   "summary": "The Add Model page now has a dedicated tab for remote model providers. Groq, OpenAI, and Mistral remote models are now easier to configure. CUDA Compatibility: GPUs with CUDA compute capability 5.0 such as the GTX 750 are now supported by the CUDA backend. New Model: The non-MoE…",
+   "date": "2025-02-25T00:41:39Z"
+  }
+ ],
+ "problems": []
+}

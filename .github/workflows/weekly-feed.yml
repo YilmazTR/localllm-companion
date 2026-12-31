@@ -1,0 +1,24 @@
+name: Weekly update feed
+on:
+  schedule: [{ cron: "17 6 * * 1" }] # Mondays, 06:17 UTC
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install httpx
+      - id: pages
+        uses: actions/configure-pages@v5
+      # The published feed is the memory between runs: it is compared with today's versions.
+      - env: { SITE: "${{ steps.pages.outputs.base_url }}" }
+        run: python -m feedgen --out public-feed --previous "$SITE/feed.json" --site-url "$SITE/"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public-feed }
+      - id: deploy
+        uses: actions/deploy-pages@v4
