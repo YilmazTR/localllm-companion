@@ -15,6 +15,8 @@ from .catalog import Catalog
 from .installer import Installer, InstallError
 from .manage import Manager
 from .manage import add_routes as add_manage_routes
+from .monitor import Monitor
+from .monitor import add_routes as add_monitor_routes
 from .settings import Settings, Store, data_dir
 
 ORIGINS = ["tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:1420", "http://127.0.0.1:1420"]
@@ -41,6 +43,7 @@ class State:
         self.installer = Installer()
         self._hw: dict | None = None
         self.manager = Manager(self)
+        self.monitor = Monitor(self)
 
     def machine(self, profile: str | None = None, refresh: bool = False) -> dict:
         if profile and profile != "this-machine":
@@ -64,6 +67,7 @@ def create_app(token: str) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         yield
+        await st.monitor.close()
         await st.manager.queue.stop()
 
     app = FastAPI(lifespan=lifespan, title="LocalLLM Companion sidecar", version=__version__, dependencies=[Depends(auth)], docs_url=None, redoc_url=None, openapi_url=None)
@@ -164,4 +168,5 @@ def create_app(token: str) -> FastAPI:
             raise HTTPException(502, f"The catalog could not be updated, so the current one stays in use. {str(e).splitlines()[0] if str(e) else type(e).__name__}") from e
 
     add_manage_routes(app, st)
+    add_monitor_routes(app, st)
     return app

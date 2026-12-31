@@ -37,13 +37,28 @@ def matches(runtime: dict, name: str, cmd: list[str]) -> bool:
 
 
 def processes(runtimes: list[dict]) -> dict[str, list[psutil.Process]]:
-    found: dict[str, list[psutil.Process]] = {}
-    for p in psutil.process_iter(["name", "cmdline"]):
+    hits: dict[int, tuple[str, psutil.Process]] = {}
+    parents: dict[int, int] = {}
+    for p in psutil.process_iter(["name", "cmdline", "ppid"]):
+        parents[p.pid] = p.info["ppid"] or 0
         name, cmd = p.info["name"] or "", p.info["cmdline"] or []
         for r in runtimes:
             if matches(r, name, cmd):
-                found.setdefault(r["id"], []).append(p)
+                hits[p.pid] = (r["id"], p)
                 break
+    return top_level(hits, parents)
+
+
+def top_level(hits: dict[int, tuple[str, Any]], parents: dict[int, int]) -> dict[str, list[Any]]:
+    """Drop workers started by another runtime: Ollama runs its own llama-server, which is not a separate llama.cpp."""
+    found: dict[str, list[Any]] = {}
+    for pid, (rid, p) in hits.items():
+        up, seen = parents.get(pid, 0), {pid}
+        while up and up not in hits and up not in seen:
+            seen.add(up)
+            up = parents.get(up, 0)
+        if up not in hits:
+            found.setdefault(rid, []).append(p)
     return found
 
 

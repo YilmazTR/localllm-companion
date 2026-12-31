@@ -45,3 +45,15 @@ export interface ModelDetail extends InstalledModel {
 }
 export interface UpdateCheck { state: "current" | "available" | "unknown"; reason: string }
 export interface QueueJob { id: string; key: string; model: string; kind: string; status: "queued" | "running" | "done" | "failed" | "cancelled"; detail: string; completed: number; total: number; speed: number | null; error: string | null }
+export type LiveState = "off" | "idle" | "loading" | "prompt" | "generating" | "stuck" | "error";
+export interface LiveRequest { id: string; model: string; phase: string; tokens: number | null; prompt_tokens: number | null; prompt_done: number | null; max_tokens: number | null }
+export interface LiveRuntime {
+  key: string; runtime_id: string; name: string; address: string; state: LiveState; label: string; inferred: boolean; evidence: string[]; actions: ("wait" | "unload" | "restart")[];
+  elapsed: number | null; tokens: number | null; tps: number | null; queued: number | null; slots_busy: number | null; slots_total: number | null; requests: LiveRequest[]; loaded: { id: string; name: string }[];
+  cpu_pct: number | null; ram_gb: number | null; note: string | null; can_unload: boolean; restart_hint: string; proxy: { port: number } | null;
+}
+export interface LiveSnapshot {
+  updated: number; problem?: string | null; runtimes: LiveRuntime[];
+  machine: { cpu_pct: number; ram_used_gb: number; ram_total_gb: number; gpus: { name: string; util: number | null; vram_used_gb: number | null; vram_total_gb: number | null }[] } | null;
+  recent: { id: string; model: string; tokens: number | null; exact: boolean; tps: number | null; ttft: number | null; seconds: number; status: "done" | "stopped" | "failed" }[];
+}

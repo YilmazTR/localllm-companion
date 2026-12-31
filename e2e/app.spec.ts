@@ -61,3 +61,12 @@ test("models page", async ({ page }) => {
   await page.getByText("Automatic", { exact: true }).click();
   await expect(page.getByText("Looks at running programs")).toBeVisible();
 });
+
+test("activity page", async ({ page }) => {
+  await page.goto("/#monitor");
+  await expect(page.getByRole("heading", { name: "This computer" })).toBeVisible({ timeout: 15_000 });
+  await audit(page);
+  await shot(page, "activity");
+  await page.setViewportSize({ width: 420, height: 800 });
+  await audit(page);
+});

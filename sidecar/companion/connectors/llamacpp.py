@@ -114,10 +114,12 @@ class LlamaCppConnector(Connector):
         return parse_metrics(r.text) if r.status_code == 200 else None
 
     async def activity(self) -> dict[str, Any]:
+        self.router = False
         h = await self.call("GET", "/health", ok=(200, 503), timeout=5)
         if h.status_code == 503:
             return activity(loading=["the model"], sees_requests=True, sees_tokens=True)
         router, data = await self._models()
+        self.router = router
         loading = [short(m["id"]) for m in data if (m.get("status") or {}).get("value") == "loading"]
         # A sleeping model is skipped: asking about it would wake it up.
         live = [m["id"] for m in data if (m.get("status") or {}).get("value", "loaded") == "loaded"]

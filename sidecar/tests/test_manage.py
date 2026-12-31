@@ -129,3 +129,8 @@ def test_fit_says_when_context_memory_is_unknown():
     from companion.scoring import Hardware
     f = manage.machine_fit({"size_bytes": 4_000_000_000, "context_length": 4096}, Hardware(ram_gb=16))
     assert f["kv_known"] is False and f["context"] == 4096
+
+
+def test_workers_of_another_runtime_are_not_separate_runtimes():
+    hits = {10: ("ollama", "o"), 12: ("llama.cpp", "worker"), 20: ("llama.cpp", "own")}
+    assert discovery.top_level(hits, {10: 1, 11: 10, 12: 11, 20: 1}) == {"ollama": ["o"], "llama.cpp": ["own"]}
